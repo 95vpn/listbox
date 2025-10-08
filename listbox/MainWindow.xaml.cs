@@ -20,9 +20,29 @@ namespace listbox
     /// </summary>
     public partial class MainWindow : Window
     {
+        Poblaciones poblaciones = new Poblaciones();
         public MainWindow()
         {
             InitializeComponent();
+
+            List<Poblaciones> listaPob = new List<Poblaciones>();
+
+            listaPob.Add(new Poblaciones() { Poblacion1 = "Madrid", Poblacion2 = "Barcelona", Temperatura1 = 15, Temperatura2 = 20 });
+            listaPob.Add(new Poblaciones() { Poblacion1 = "Valenccia", Poblacion2 = "Alicante", Temperatura1 = 18, Temperatura2 = 20 });
+            listaPob.Add(new Poblaciones() { Poblacion1 = "Málaga", Poblacion2 = "Bilbao", Temperatura1 = 20, Temperatura2 = 20 });
+            listaPob.Add(new Poblaciones() { Poblacion1 = "Sevilla", Poblacion2 = "Coruña", Temperatura1 = 16, Temperatura2 = 20 });
+
+            listaPoblaciones.ItemsSource = listaPob;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show((listaPoblaciones.SelectedItem as Poblaciones).Poblacion1 + " " +
+                (listaPoblaciones.SelectedItem as Poblaciones).Temperatura1 + " °C " +
+                (listaPoblaciones.SelectedItem as Poblaciones).Poblacion2 + " " +
+                (listaPoblaciones.SelectedItem as Poblaciones).Temperatura2+ " °C " );
         }
     }
+
+
 }
