@@ -15,5 +15,6 @@ namespace listbox
         public string Poblacion2 { get; set; }
 
         public int Temperatura2 { get; set; }
+        public int DiferenciaTemp {  get; set; }
     }
 }
