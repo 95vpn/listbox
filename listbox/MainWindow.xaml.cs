@@ -51,6 +51,21 @@ namespace listbox
             }
            
         }
+
+        private void TextBlock_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (listaPoblaciones.SelectedItem != null)
+            {
+                MessageBox.Show((listaPoblaciones.SelectedItem as Poblaciones).Poblacion1 + " " +
+               (listaPoblaciones.SelectedItem as Poblaciones).Temperatura1 + " °C " +
+               (listaPoblaciones.SelectedItem as Poblaciones).Poblacion2 + " " +
+               (listaPoblaciones.SelectedItem as Poblaciones).Temperatura2 + " °C ");
+            }
+            else
+            {
+                MessageBox.Show("Selecciona primero un elemento");
+            }
+        }
     }
 
 
